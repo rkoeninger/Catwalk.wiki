@@ -3,39 +3,27 @@ Welcome to the Catwalk wiki!
 
 ```
 map : (quote list -> list)
-
-swap                -- p q
-duplicate
-is-empty
+                -- q p
+swap            -- p q
+duplicate       -- p p q
+is pair         -- b p q
 quote
-	empty
-end-quote
+	split       -- l r q
+	pull third  -- q l r
+	duplicate   -- q q l r
+	pull third  -- l q q r
+	swap        -- q l q r
+	call        -- l' q r
+	swap third  -- r q l'
+	swap        -- q r l'
+	map         -- r' l'
+	swap        -- l' r'
+	pair        -- p'
+end quote
 quote
-	duplicate
-	is-pair
-	quote
-		duplicate   -- p p q
-		left        -- l p q
-		swap        -- p l q
-		right       -- r l q
-		swap-third  -- q l r
-		duplicate   -- q q l r
-		swap-third  -- l q q r
-		swap        -- q l q r
-		call        -- l' q r
-		swap-third  -- r q l'
-		swap        -- q r l'
-		map         -- r' l'
-		swap        -- l' r'
-		pair        -- p'
-	end-quote
-	quote
-		"must be a list"
-		throw
-	end-quote
-	if
-	call
-end-quote
+	swap        -- q p
+	drop        -- p
+end quote
 if
 call
 ```
@@ -43,11 +31,15 @@ call
 prelude definitions:
 ```
 branch = if call
-rotateDown = swap swap-third
-rotateUp = swap-third swap
+rotate-down = swap swap-third
+rotate-up = swap-third swap
 check-empty = duplicate is-empty
 check-pair = duplicate is-pair
 true = 0 0 equal
 false = 0 1 equal
-lesser = (not (or (equal x y) (greater x y)))
+not = false true if
+and = false if
+or = true swap if
+lesser = duplicate swap-third duplicate swap-third swap equal swap-third greater or not
+square-root = 0.5 power
 ```
