@@ -40,6 +40,7 @@ false = 0 1 equal
 not = false true if
 and = false if
 or = true swap if
+swap-top-two = pull-fourth pull-fourth
 duplicate-top-two = duplicate swap-third duplicate swap-third swap
 greater-or-equal = duplicate-top-two equal swap-third greater or
 lesser-or-equal = greater not
